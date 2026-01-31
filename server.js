@@ -20,9 +20,26 @@ if (typeof AbortController === "undefined") {
 }
 
 // Middleware
-app.use(cors());
-app.use(express.json({ limit: "10mb" })); // handle base64 images
+app.use(
+  cors({
+    origin: [
+      "https://moodbuster.vercel.app",
+      "https://moodbuster.vercel.app/",
+      "http://localhost:5173",
+      "http://localhost:3000"
+    ],
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
+  })
+);
+
+// handle preflight requests
+app.options("*", cors());
+
+app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
+
 
 // MongoDB connection (optional, if you’re saving data)
 mongoose
